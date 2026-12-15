@@ -26,6 +26,11 @@ if ($status === null || $status['source'] !== 'M0A***' || $status['repeater'] !=
     fwrite(STDERR, "FAIL: GDPR payload still exposes a callsign or a QRZ link: " . json_encode($status) . "\n");
     exit(1);
 }
+$skewed = getCurrentlyTXing($lines, $now - 10);
+if ($skewed === null || $skewed['source'] !== 'M0ABC') {
+    fwrite(STDERR, "FAIL: a stamp a few seconds ahead of the server hid the transmission\n");
+    exit(1);
+}
 if (strpos($status['source_display'], 'M0ABC') !== false) {
     fwrite(STDERR, "FAIL: source display was not masked\n");
     exit(1);
