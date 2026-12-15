@@ -2,7 +2,7 @@
 
 Modern web application dashboard for viewing connected repeaters, active users, and system statistics for NXDNReflector.
 
-Version 2.0.3 Official
+Version 2.0.4 Official
 
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)
 ![PHP](https://img.shields.io/badge/PHP-7.4%20%7C%208.x-purple.svg)
@@ -168,13 +168,15 @@ define("NXDNREFLECTORLOGPATH", "/var/log/NXDNReflector/");
 define("NXDNREFLECTORLOGPREFIX", "NXDNReflector");
 define("NXDNREFLECTORINIPATH", "/etc/");
 define("NXDNREFLECTORINIFILENAME", "NXDNReflector.ini");
-define("TIMEZONE", "America/New_York");
+define("TIMEZONE", "America/New_York"); // display zone
+define("LOG_TIMEZONE", "UTC"); // zone written in the reflector log
+define("LIVE_REFRESH_SECONDS", 2); // browser poll interval, minimum 1
 define("REFRESHAFTER", "15"); // No longer used - dashboard updates via JavaScript
 define("DASHBOARD_NAME", "My NXDN Reflector");
 define("LOGO", "https://example.com/logo.png"); // URL or local path
 ```
 
-**Note**: `REFRESHAFTER`, `SHOWOLDMHEARD`, and `SHOWPROGRESSBARS` are unused (live poll is 5 seconds). Optional layout: `LAST_HEARD_FIRST`, `SHOW_SYSTEM_INFO` — see INSTALL.md. Default branch is **master**.
+**Note**: `REFRESHAFTER`, `SHOWOLDMHEARD`, and `SHOWPROGRESSBARS` are unused. The browser polls every `LIVE_REFRESH_SECONDS` (default 2, minimum 1) and pauses while the tab is hidden. `LOG_TIMEZONE` is the reflector log clock; `TIMEZONE` is display only. Configs that do not set `LOG_TIMEZONE` still read logs as UTC. Optional layout: `LAST_HEARD_FIRST`, `SHOW_SYSTEM_INFO` — see INSTALL.md. Default branch is **master**.
 
 ### Logo Configuration
 
