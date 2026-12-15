@@ -37,6 +37,10 @@ if (!defined("LOG_TIMEZONE")) define("LOG_TIMEZONE", "UTC");
 include "include/tools.php";
 include "include/functions.php"; // Include functions for getSupportedLogoFormats()
 
+function setupValue($name) {
+    return htmlspecialchars((string)constant($name), ENT_QUOTES, 'UTF-8');
+}
+
 function requestTimezone($key, $fallback) {
     if (!isset($_GET[$key])) {
         return $fallback;
@@ -290,17 +294,17 @@ function createConfigLines() {
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Dashboard Name</label>
-                                <input type="text" name="DASHBOARD_NAME" value="<?php echo constant("DASHBOARD_NAME") ?>" 
+                                <input type="text" name="DASHBOARD_NAME" value="<?php echo setupValue("DASHBOARD_NAME") ?>" 
                                        class="input-glossy w-full" placeholder="NXDN Reflector Dashboard" required>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Dashboard Tagline</label>
-                                <input type="text" name="DASHBOARD_TAGLINE" value="<?php echo constant("DASHBOARD_TAGLINE") ?>" 
+                                <input type="text" name="DASHBOARD_TAGLINE" value="<?php echo setupValue("DASHBOARD_TAGLINE") ?>" 
                                        class="input-glossy w-full" placeholder="Modern Dashboard for Amateur Radio">
                             </div>
                             <div class="md:col-span-2">
                                 <label class="block text-sm font-semibold mb-2">Logo URL or Local Path (optional)</label>
-                                <input type="text" name="LOGO" value="<?php echo constant("LOGO") ?>" 
+                                <input type="text" name="LOGO" value="<?php echo setupValue("LOGO") ?>" 
                                        class="input-glossy w-full" placeholder="https://example.com/logo.png or img/logo.png">
                                 <p class="text-sm text-white/60 mt-2">
                                     <strong>Option 1:</strong> Enter a full URL (e.g., https://example.com/logo.png)<br>
@@ -330,27 +334,27 @@ function createConfigLines() {
                         <div class="space-y-6">
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Path to NXDNReflector Log Files</label>
-                                <input type="text" name="NXDNREFLECTORLOGPATH" value="<?php echo constant("NXDNREFLECTORLOGPATH") ?>" 
+                                <input type="text" name="NXDNREFLECTORLOGPATH" value="<?php echo setupValue("NXDNREFLECTORLOGPATH") ?>" 
                                        class="input-glossy w-full" placeholder="/var/log/NXDNReflector/" required>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Log File Prefix</label>
-                                <input type="text" name="NXDNREFLECTORLOGPREFIX" value="<?php echo constant("NXDNREFLECTORLOGPREFIX") ?>" 
+                                <input type="text" name="NXDNREFLECTORLOGPREFIX" value="<?php echo setupValue("NXDNREFLECTORLOGPREFIX") ?>" 
                                        class="input-glossy w-full" placeholder="NXDNReflector" required>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Path to NXDNReflector.ini</label>
-                                <input type="text" name="NXDNREFLECTORINIPATH" value="<?php echo constant("NXDNREFLECTORINIPATH") ?>" 
+                                <input type="text" name="NXDNREFLECTORINIPATH" value="<?php echo setupValue("NXDNREFLECTORINIPATH") ?>" 
                                        class="input-glossy w-full" placeholder="/etc/" required>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">NXDNReflector.ini Filename</label>
-                                <input type="text" name="NXDNREFLECTORINIFILENAME" value="<?php echo constant("NXDNREFLECTORINIFILENAME") ?>" 
+                                <input type="text" name="NXDNREFLECTORINIFILENAME" value="<?php echo setupValue("NXDNREFLECTORINIFILENAME") ?>" 
                                        class="input-glossy w-full" placeholder="NXDNReflector.ini" required>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Path to NXDNReflector Executable</label>
-                                <input type="text" name="NXDNREFLECTORPATH" value="<?php echo constant("NXDNREFLECTORPATH") ?>" 
+                                <input type="text" name="NXDNREFLECTORPATH" value="<?php echo setupValue("NXDNREFLECTORPATH") ?>" 
                                        class="input-glossy w-full" placeholder="/usr/local/bin/" required>
                             </div>
                         </div>
@@ -399,19 +403,19 @@ function createConfigLines() {
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Refresh Interval (unused)</label>
-                                <input type="number" name="REFRESHAFTER" value="<?php echo constant("REFRESHAFTER") ?>" 
+                                <input type="number" name="REFRESHAFTER" value="<?php echo setupValue("REFRESHAFTER") ?>" 
                                        class="input-glossy w-full" placeholder="15" required>
                                 <p class="text-xs text-white/60 mt-1">Kept for compatibility. Live refresh is set above.</p>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Historic Logs (unused)</label>
-                                <input type="number" name="SHOWOLDMHEARD" value="<?php echo constant("SHOWOLDMHEARD") ?>" 
+                                <input type="number" name="SHOWOLDMHEARD" value="<?php echo setupValue("SHOWOLDMHEARD") ?>" 
                                        class="input-glossy w-full" placeholder="7" required>
                                 <p class="text-xs text-white/60 mt-1">Kept for compatibility. Only today's log is read.</p>
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold mb-2">Temperature Warning Level (°C)</label>
-                                <input type="number" name="TEMPERATUREHIGHLEVEL" value="<?php echo constant("TEMPERATUREHIGHLEVEL") ?>" 
+                                <input type="number" name="TEMPERATUREHIGHLEVEL" value="<?php echo setupValue("TEMPERATUREHIGHLEVEL") ?>" 
                                        class="input-glossy w-full" placeholder="60" required>
                             </div>
                         </div>
