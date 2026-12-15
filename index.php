@@ -394,7 +394,7 @@ $txGateway = ($currentlyTXing !== null) ? $currentlyTXing['gateway'] : null;
                 return;
             }
             refreshInFlight = true;
-            fetch('api/dashboard_data.php')
+            fetch('api/dashboard_data.php', { cache: 'no-store' })
                 .then(response => response.json())
                 .then(data => {
                     if (!data.success) {
@@ -512,11 +512,38 @@ $txGateway = ($currentlyTXing !== null) ? $currentlyTXing['gateway'] : null;
 
             const dur = document.querySelector('#tx-alert .tx-dur');
             if (dur) {
-                const sec = parseInt(data.duration, 10) || 0;
-                dur.dataset.sec = String(sec);
-                dur.dataset.at = String(Date.now());
-                dur.textContent = fmtDuration(sec);
+                syncDuration(dur, parseInt(data.duration, 10) || 0, (data.source || '') + '|' + (data.repeater || ''));
             }
+        }
+
+        function shownDuration(el, now) {
+            const at = parseInt(el.getAttribute('data-at'), 10);
+            const base = parseInt(el.getAttribute('data-sec'), 10) || 0;
+            if (!at) return base;
+            return base + Math.max(0, Math.floor((now - at) / 1000));
+        }
+
+        // Keep the second that is already on screen. A refresh only moves the clock when it is off by more than two seconds, so the counter is not restarted every poll.
+        function syncDuration(el, serverSec, key) {
+            const now = Date.now();
+            const same = el.getAttribute('data-key') === key && el.getAttribute('data-at');
+            const shown = shownDuration(el, now);
+            if (same && Math.abs(shown - serverSec) <= 2) {
+                return;
+            }
+            el.setAttribute('data-key', key);
+            el.setAttribute('data-sec', String(serverSec));
+            el.setAttribute('data-at', String(now));
+            el.textContent = fmtDuration(serverSec);
+        }
+
+        function paintDurations() {
+            const now = Date.now();
+            document.querySelectorAll('#tx-alert .tx-dur').forEach(function(el) {
+                if (!el.getAttribute('data-at')) return;
+                const text = fmtDuration(shownDuration(el, now));
+                if (el.textContent !== text) el.textContent = text;
+            });
         }
         
         function updateRepeatersTable(repeaters) {
@@ -562,13 +589,10 @@ $txGateway = ($currentlyTXing !== null) ? $currentlyTXing['gateway'] : null;
             tbody.innerHTML = html;
         }
         
-        setInterval(function() {
-            document.querySelectorAll('.tx-dur').forEach(function(el) {
-                const base = parseInt(el.dataset.sec, 10) || 0;
-                const at = parseInt(el.dataset.at, 10) || Date.now();
-                el.textContent = fmtDuration(base + Math.floor((Date.now() - at) / 1000));
-            });
-        }, 1000);
+        document.querySelectorAll('#tx-alert .tx-dur').forEach(function(el) {
+            el.setAttribute('data-at', String(Date.now()));
+        });
+        setInterval(paintDurations, 200);
 
         document.addEventListener('visibilitychange', function() {
             if (document.hidden) {
